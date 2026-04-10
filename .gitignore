@@ -1,0 +1,11 @@
+node_modules/
+.next/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+dist/
+out/
+.temp_ag_kit/
+build_log*.txt

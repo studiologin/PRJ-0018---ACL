@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  /* BRAND */
+  --color-brand-navy: #060136;
+  --color-brand-yellow: #faeb37;
+
+  /* PRIMARY */
+  --color-primary: #060136;
+  --color-primary-hover: #0a0260;
+  --color-primary-active: #030124;
+  --color-primary-disabled: #3d3a6e;
+  --color-primary-subtle: #0d0570;
+
+  /* SECONDARY / ACCENT */
+  --color-secondary: #faeb37;
+  --color-secondary-hover: #f5e000;
+  --color-secondary-active: #dcc900;
+  --color-secondary-disabled: #f5e87a;
+  --color-secondary-subtle: #fef9c3;
+
+  /* BACKGROUND */
+  --color-bg-base: #060136;
+  --color-bg-section-alt: #080246;
+  --color-bg-section-dark: #030124;
+  --color-bg-light: #f5f4ff;
+  --color-bg-white: #ffffff;
+
+  /* SURFACE */
+  --color-surface-01: #0d0a4a;
+  --color-surface-02: #151060;
+  --color-surface-03: #1e1870;
+  --color-surface-overlay: rgba(6, 1, 54, 0.85);
+  --color-surface-glass: rgba(255, 255, 255, 0.05);
+
+  /* TEXT */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #c5c3e0;
+  --color-text-muted: #7b79a8;
+  --color-text-disabled: #4a4878;
+  --color-text-inverse: #060136;
+  --color-text-accent: #faeb37;
+  --color-text-on-light: #060136;
+  --color-text-muted-light: #4a4878;
+
+  /* BORDER */
+  --color-border-default: rgba(255, 255, 255, 0.10);
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-border-strong: rgba(255, 255, 255, 0.20);
+  --color-border-accent: #faeb37;
+  --color-border-light: rgba(6, 1, 54, 0.15);
+
+  /* FEEDBACK / STATUS */
+  --color-success: #22c55e;
+  --color-success-subtle: rgba(34, 197, 94, 0.12);
+  --color-warning: #faeb37;
+  --color-warning-subtle: rgba(250, 235, 55, 0.12);
+  --color-error: #ef4444;
+  --color-error-subtle: rgba(239, 68, 68, 0.12);
+  --color-info: #3b82f6;
+  --color-info-subtle: rgba(59, 130, 246, 0.12);
+
+  /* GRADIENTS */
+  --gradient-brand-vertical: linear-gradient(180deg, #0d0570 0%, #060136 100%);
+  --gradient-brand-diagonal: linear-gradient(135deg, #0d0570 0%, #060136 60%, #030124 100%);
+  --gradient-accent-glow: linear-gradient(135deg, #faeb37 0%, #f5e000 100%);
+  --gradient-hero-overlay: linear-gradient(180deg, rgba(6,1,54,0) 0%, rgba(6,1,54,0.95) 100%);
+  --gradient-card-shine: linear-gradient(135deg, rgba(250,235,55,0.08) 0%, transparent 60%);
+  --gradient-text-accent: linear-gradient(90deg, #faeb37 0%, #f5e000 100%);
+}

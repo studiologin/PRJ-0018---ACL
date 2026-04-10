@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design System — Caminhão & ACL</title>
+
+    <!-- Google Fonts Fallback for Trueno (Montserrat represents the geometric sans-serif well) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ==========================================================================
+       1. DESIGN TOKENS (CSS VARIABLES)
+       ========================================================================== */
+        :root {
+            /* --- BRAND --- */
+            --color-brand-navy: #060136;
+            --color-brand-yellow: #faeb37;
+
+            /* --- PRIMARY --- */
+            --color-primary: #060136;
+            --color-primary-hover: #0a0260;
+            --color-primary-active: #030124;
+            --color-primary-disabled: #3d3a6e;
+            --color-primary-subtle: #0d0570;
+
+            /* --- SECONDARY / ACCENT --- */
+            --color-secondary: #faeb37;
+            --color-secondary-hover: #f5e000;
+            --color-secondary-active: #dcc900;
+            --color-secondary-disabled: #f5e87a;
+            --color-secondary-subtle: #fef9c3;
+
+            /* --- BACKGROUND --- */
+            --color-bg-base: #060136;
+            --color-bg-section-alt: #080246;
+            --color-bg-section-dark: #030124;
+            --color-bg-light: #f5f4ff;
+            --color-bg-white: #ffffff;
+
+            /* --- SURFACE --- */
+            --color-surface-01: #0d0a4a;
+            --color-surface-02: #151060;
+            --color-surface-03: #1e1870;
+            --color-surface-overlay: rgba(6, 1, 54, 0.85);
+            --color-surface-glass: rgba(255, 255, 255, 0.05);
+
+            /* --- TEXT --- */
+            --color-text-primary: #ffffff;
+            --color-text-secondary: #c5c3e0;
+            --color-text-muted: #7b79a8;
+            --color-text-disabled: #4a4878;
+            --color-text-inverse: #060136;
+            --color-text-accent: #faeb37;
+            --color-text-on-light: #060136;
+            --color-text-muted-light: #4a4878;
+
+            /* --- BORDER --- */
+            --color-border-default: rgba(255, 255, 255, 0.10);
+            --color-border-subtle: rgba(255, 255, 255, 0.06);
+            --color-border-strong: rgba(255, 255, 255, 0.20);
+            --color-border-accent: #faeb37;
+            --color-border-light: rgba(6, 1, 54, 0.15);
+
+            /* --- FEEDBACK / STATUS --- */
+            --color-success: #22c55e;
+            --color-success-subtle: rgba(34, 197, 94, 0.12);
+            --color-warning: #faeb37;
+            --color-warning-subtle: rgba(250, 235, 55, 0.12);
+            --color-error: #ef4444;
+            --color-error-subtle: rgba(239, 68, 68, 0.12);
+            --color-info: #3b82f6;
+            --color-info-subtle: rgba(59, 130, 246, 0.12);
+
+            /* --- GRADIENTS --- */
+            --gradient-brand-vertical: linear-gradient(180deg, #0d0570 0%, #060136 100%);
+            --gradient-brand-diagonal: linear-gradient(135deg, #0d0570 0%, #060136 60%, #030124 100%);
+            --gradient-hero-overlay: linear-gradient(180deg, rgba(6, 1, 54, 0.3) 0%, rgba(6, 1, 54, 1) 100%);
+            --gradient-card-shine: linear-gradient(135deg, rgba(250, 235, 55, 0.08) 0%, transparent 60%);
+
+            /* --- TYPOGRAPHY --- */
+            --font-primary: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --font-weight-light: 300;
+            --font-weight-regular: 400;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+            --font-weight-extrabold: 800;
+
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-md: 1.125rem;
+            --text-lg: 1.25rem;
+            --text-xl: 1.5rem;
+            --text-2xl: 1.875rem;
+            --text-3xl: 2.25rem;
+            --text-4xl: 3rem;
+            --text-5xl: 3.75rem;
+            --text-6xl: 4.5rem;
+            --text-7xl: 6rem;
+
+            --leading-none: 1;
+            --leading-tight: 1.15;
+            --leading-snug: 1.3;
+            --leading-normal: 1.5;
+            --leading-relaxed: 1.65;
+
+            --tracking-tight: -0.02em;
+            --tracking-normal: 0em;
+            --tracking-wide: 0.04em;
+            --tracking-wider: 0.08em;
+            --tracking-widest: 0.15em;
+
+            /* --- SPACING (8px Base) --- */
+            --space-0: 0px;
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-8: 32px;
+            --space-10: 40px;
+            --space-12: 48px;
+            --space-16: 64px;
+            --space-20: 80px;
+            --space-24: 96px;
+            --space-32: 128px;
+            --space-40: 160px;
+            --space-48: 192px;
+
+            /* --- RADIUS --- */
+            --radius-none: 0px;
+            --radius-xs: 2px;
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-2xl: 24px;
+            --radius-pill: 9999px;
+            --radius-full: 50%;
+
+            /* --- SHADOWS --- */
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.04);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4), 0 1px 4px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.06);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08);
+            --shadow-glow-yellow: 0 0 20px rgba(250, 235, 55, 0.35);
+            --focus-ring: 0 0 0 3px rgba(250, 235, 55, 0.45);
+
+            /* --- GRID --- */
+            --grid-columns: 12;
+            --grid-gutter: 24px;
+            --grid-margin: 80px;
+            --grid-max-width: 1280px;
+
+            /* --- TRANSITIONS --- */
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .lucide-spin {
+            animation: spin 2s linear infinite;
+        }
+
+        /* ==========================================================================
+       2. BASE RESET & TYPOGRAPHY
+       ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Custom Scrollbar */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-secondary) var(--color-bg-base);
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg-base);
+            border-left: 1px solid var(--color-border-subtle);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-secondary);
+            border-radius: var(--radius-pill);
+            border: 2px solid var(--color-bg-base);
+            /* Cria um respiro ao redor do thumb */
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-secondary-hover);
+        }
+
+        body {
+            background-color: var(--color-bg-base);
+            color: var(--color-text-primary);
+            font-family: var(--font-primary);
+            line-height: var(--leading-normal);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        .h1 {
+            font-size: var(--text-5xl);
+            font-weight: var(--font-weight-extrabold);
+            line-height: var(--leading-tight);
+            letter-spacing: var(--tracking-tight);
+            margin-bottom: var(--space-4);
+        }
+
+        @media (min-width: 768px) {
+
+            h1,
+            .h1 {
+                font-size: var(--text-6xl);
+            }
+        }
+
+        h2,
+        .h2 {
+            font-size: var(--text-3xl);
+            font-weight: var(--font-weight-bold);
+            line-height: var(--leading-tight);
+            margin-bottom: var(--space-4);
+        }
+
+        @media (min-width: 768px) {
+
+            h2,
+            .h2 {
+                font-size: var(--text-4xl);
+            }
+        }
+
+        h3,
+        .h3 {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-weight-bold);
+            line-height: var(--leading-snug);
+            margin-bottom: var(--space-3);
+        }
+
+        h4,
+        .h4 {
+            font-size: var(--text-xl);
+            font-weight: var(--font-weight-bold);
+            line-height: var(--leading-snug);
+            margin-bottom: var(--space-2);
+        }
+
+        p {
+            margin-bottom: var(--space-4);
+            color: var(--color-text-secondary);
+        }
+
+        .overline {
+            font-size: var(--text-xs);
+            font-weight: var(--font-weight-bold);
+            letter-spacing: var(--tracking-widest);
+            text-transform: uppercase;
+            color: var(--color-secondary);
+            display: block;
+            margin-bottom: var(--space-2);
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--grid-max-width);
+            margin: 0 auto;
+            padding: 0 var(--space-4);
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 var(--grid-margin);
+            }
+        }
+
+        /* ==========================================================================
+       3. COMPONENTS
+       ========================================================================== */
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            font-family: var(--font-primary);
+            font-weight: var(--font-weight-bold);
+            letter-spacing: var(--tracking-wide);
+            text-decoration: none;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            white-space: nowrap;
+            height: 44px;
+            padding: 0 var(--space-6);
+            font-size: var(--text-base);
+            border-radius: var(--radius-md);
+        }
+
+        .btn-lg {
+            height: 52px;
+            padding: 0 var(--space-8);
+            font-size: var(--text-md);
+            border-radius: var(--radius-lg);
+        }
+
+        .btn-xl {
+            height: 60px;
+            padding: 0 var(--space-10);
+            font-size: var(--text-lg);
+            border-radius: var(--radius-lg);
+        }
+
+        .btn-primary {
+            background-color: var(--color-secondary);
+            border-color: var(--color-secondary);
+            color: var(--color-text-inverse);
+            box-shadow: var(--shadow-glow-yellow);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-secondary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border-color: rgba(255, 255, 255, 0.25);
+            color: var(--color-text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-dark {
+            background-color: var(--color-primary);
+            color: var(--color-secondary);
+            border-color: var(--color-primary);
+        }
+
+        .btn-dark:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--color-secondary);
+            color: var(--color-secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(250, 235, 55, 0.1);
+            box-shadow: var(--shadow-glow-yellow);
+        }
+
+        /* Inputs */
+        .input {
+            display: block;
+            width: 100%;
+            height: 52px;
+            padding: 0 var(--space-4);
+            font-family: var(--font-primary);
+            font-size: var(--text-base);
+            color: var(--color-text-primary);
+            background-color: var(--color-surface-01);
+            border: 1.5px solid var(--color-border-default);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+            outline: none;
+        }
+
+        .input:focus {
+            border-color: var(--color-border-accent);
+            box-shadow: var(--focus-ring);
+            background-color: var(--color-surface-02);
+        }
+
+        .label {
+            display: block;
+            margin-bottom: var(--space-2);
+            font-size: var(--text-sm);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text-secondary);
+        }
+
+        /* Cards */
+        .card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-surface-01);
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-card-shine);
+            opacity: 0;
+            transition: opacity var(--transition-base);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        .card--interactive:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-border-strong);
+        }
+
+        .card--interactive:hover::before {
+            opacity: 1;
+        }
+
+        .card__icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: var(--space-4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(250, 235, 55, 0.1);
+            border-radius: var(--radius-lg);
+            color: var(--color-secondary);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            padding: var(--space-1) var(--space-3);
+            font-size: var(--text-xs);
+            font-weight: var(--font-weight-bold);
+            letter-spacing: var(--tracking-wide);
+            text-transform: uppercase;
+            border-radius: var(--radius-pill);
+            background-color: rgba(250, 235, 55, 0.15);
+            color: var(--color-secondary);
+            border: 1px solid rgba(250, 235, 55, 0.3);
+        }
+
+        .badge--success {
+            background-color: var(--color-success-subtle);
+            color: var(--color-success);
+            border-color: rgba(34, 197, 94, 0.2);
+        }
+
+        /* Social Icons */
+        .social-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--color-border-strong);
+            background-color: transparent;
+            color: var(--color-text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            border-color: var(--color-secondary);
+            color: var(--color-secondary);
+            background-color: rgba(250, 235, 55, 0.05);
+        }
+
+        /* Dividers */
+        .divider--accent {
+            height: 2px;
+            width: 60px;
+            background-color: var(--color-secondary);
+            border-radius: var(--radius-pill);
+            margin-bottom: var(--space-6);
+        }
+
+        /* ==========================================================================
+       4. DOCS LAYOUT (For Design System Presentation)
+       ========================================================================== */
+        .ds-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .ds-sidebar {
+            width: 280px;
+            background-color: var(--color-surface-02);
+            border-right: 1px solid var(--color-border-default);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            padding: var(--space-6);
+            z-index: 100;
+        }
+
+        .ds-main {
+            margin-left: 280px;
+            flex: 1;
+            padding: var(--space-10) var(--space-12);
+            max-width: 1200px;
+        }
+
+        .ds-section {
+            margin-bottom: var(--space-20);
+            padding-bottom: var(--space-20);
+            border-bottom: 1px solid var(--color-border-subtle);
+        }
+
+        .ds-nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+            margin-top: var(--space-6);
+        }
+
+        .ds-nav-link {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: var(--text-sm);
+            font-weight: var(--font-weight-semibold);
+            transition: color var(--transition-fast), background-color var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-md);
+        }
+
+        .ds-nav-link:hover {
+            color: var(--color-secondary);
+            background-color: var(--color-surface-01);
+        }
+
+        .ds-nav-link.active {
+            color: var(--color-secondary);
+            background-color: var(--color-surface-01);
+        }
+
+        .color-swatch {
+            border-radius: var(--radius-md);
+            height: 80px;
+            margin-bottom: var(--space-2);
+            border: 1px solid var(--color-border-subtle);
+        }
+
+        .grid-cols-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-6);
+        }
+
+        .grid-cols-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-6);
+        }
+
+        .grid-cols-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-6);
+        }
+
+        @media (max-width: 1024px) {
+            .ds-sidebar {
+                display: none;
+            }
+
+            .ds-main {
+                margin-left: 0;
+                padding: var(--space-6);
+            }
+
+            .grid-cols-3,
+            .grid-cols-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================================================
+       5. ACL SPECIFIC LAYOUT (Inside Section 09)
+       ========================================================================== */
+        .acl-preview {
+            border: 1px solid var(--color-border-strong);
+            border-radius: var(--radius-2xl);
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* Navbar */
+        .acl-navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+            padding: 0 var(--space-8);
+            background-color: rgba(6, 1, 54, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border-subtle);
+        }
+
+        .acl-nav-links {
+            display: flex;
+            gap: var(--space-6);
+            list-style: none;
+        }
+
+        .acl-nav-links a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: var(--text-sm);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .acl-nav-links a:hover {
+            color: var(--color-secondary);
+        }
+
+        /* Hero */
+        .acl-hero {
+            position: relative;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            padding: var(--space-16) var(--space-8);
+            background-image: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .acl-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-hero-overlay);
+        }
+
+        .acl-hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+        }
+
+        /* Sections */
+        .acl-section {
+            padding: var(--space-16) var(--space-8);
+        }
+
+        .acl-bg-alt {
+            background-color: var(--color-bg-section-alt);
+        }
+
+        .acl-bg-yellow {
+            background-color: var(--color-secondary);
+            color: var(--color-text-inverse);
+        }
+
+        .acl-bg-yellow * {
+            color: var(--color-text-inverse) !important;
+        }
+
+        .acl-bg-yellow .btn-dark {
+            background-color: var(--color-primary) !important;
+            color: var(--color-secondary) !important;
+        }
+
+        /* Footer */
+        .acl-footer {
+            background-color: var(--color-bg-section-dark);
+            padding: var(--space-12) var(--space-8) var(--space-6);
+            border-top: 1px solid var(--color-border-subtle);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ds-layout">
+        <!-- SIDEBAR -->
+        <aside class="ds-sidebar">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 32px;">
+                <i data-lucide="truck" style="color: var(--color-secondary); width: 28px; height: 28px;"></i>
+                <div>
+                    <div style="font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em;">ACL</div>
+                    <div
+                        style="font-size: 0.75rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.1em;">
+                        Design System 1.0</div>
+                </div>
+            </div>
+
+            <span class="overline" style="margin-top: 24px; margin-bottom: 12px;">Componentes</span>
+            <ul class="ds-nav-list">
+                <li><a href="#s01" class="ds-nav-link"><i data-lucide="palette" size="16"></i> 01. Paleta Dinâmica</a>
+                </li>
+                <li><a href="#s02" class="ds-nav-link"><i data-lucide="type" size="16"></i> 02. Tipografia</a></li>
+                <li><a href="#s03" class="ds-nav-link"><i data-lucide="box" size="16"></i> 03. Componentes UI</a></li>
+                <li><a href="#s04" class="ds-nav-link"><i data-lucide="share-2" size="16"></i> 04. Redes Sociais</a>
+                </li>
+                <li><a href="#s05" class="ds-nav-link"><i data-lucide="message-square" size="16"></i> 05. Feedback &
+                        Pop-ups</a></li>
+                <li><a href="#s06" class="ds-nav-link"><i data-lucide="log-in" size="16"></i> 06. Studio Login</a></li>
+                <li><a href="#s07" class="ds-nav-link"><i data-lucide="layout-grid" size="16"></i> 07. Cards de
+                        Portfólio</a></li>
+                <li><a href="#s08" class="ds-nav-link"><i data-lucide="users" size="16"></i> 08. Parceiros e
+                        Depoimentos</a></li>
+                <li><a href="#s09" class="ds-nav-link"><i data-lucide="layout" size="16"></i> 09. Exemplo Layout
+                        (ACL)</a></li>
+                <li><a href="#s10" class="ds-nav-link"><i data-lucide="mouse-pointer-click" size="16"></i> 10. Botões e
+                        Ações</a></li>
+                <li><a href="#s11" class="ds-nav-link"><i data-lucide="list" size="16"></i> 11. Listas e Grids</a></li>
+                <li><a href="#s12" class="ds-nav-link"><i data-lucide="navigation" size="16"></i> 12. Navegação</a></li>
+                <li><a href="#s13" class="ds-nav-link"><i data-lucide="loader" size="16"></i> 13. Loading</a></li>
+                <li><a href="#s14" class="ds-nav-link"><i data-lucide="bar-chart" size="16"></i> 14. Exibição de
+                        Dados</a></li>
+                <li><a href="#s15" class="ds-nav-link"><i data-lucide="file-x" size="16"></i> 15. Empty States</a></li>
+                <li><a href="#s16" class="ds-nav-link"><i data-lucide="pie-chart" size="16"></i> 16. Vis. de Dados</a>
+                </li>
+                <li><a href="#s17" class="ds-nav-link"><i data-lucide="mail" size="16"></i> 17. Modelos de E-mail</a>
+                </li>
+                <li><a href="#s18" class="ds-nav-link"><i data-lucide="folder" size="16"></i> 18. Gestão de
+                        Ficheiros</a></li>
+                <li><a href="#s19" class="ds-nav-link"><i data-lucide="check-square" size="16"></i> 19. Formulários</a>
+                </li>
+                <li><a href="#s20" class="ds-nav-link"><i data-lucide="panel-bottom" size="16"></i> 20. Rodapé</a></li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="ds-main">
+
+            <div style="margin-bottom: var(--space-16);">
+                <span class="overline">Documentação Técnica</span>
+                <h1 style="font-size: var(--text-6xl); letter-spacing: var(--tracking-tighter);">Associação de
+                    Caminhoneiros Líder</h1>
+                <p style="font-size: var(--text-xl); max-width: 600px;">Baseado no grid de 8px, cores semânticas
+                    (#060136 e #faeb37) e design tokens rigorosos.</p>
+            </div>
+
+            <!-- 01. Paleta Dinâmica -->
+            <section id="s01" class="ds-section">
+                <span class="overline">01. Tokens</span>
+                <h2>Paleta Dinâmica</h2>
+                <p>Tokens semânticos da marca. Não utilize hexadecimais puros na aplicação.</p>
+                <div class="grid-cols-4" style="margin-top: var(--space-8);">
+                    <div>
+                        <div class="color-swatch" style="background: var(--color-primary);"></div>
+                        <div style="font-weight: bold;">--color-primary</div>
+                        <div class="overline">#060136</div>
+                    </div>
+                    <div>
+                        <div class="color-swatch" style="background: var(--color-secondary);"></div>
+                        <div style="font-weight: bold;">--color-secondary</div>
+                        <div class="overline">#faeb37</div>
+                    </div>
+                    <div>
+                        <div class="color-swatch" style="background: var(--color-surface-01);"></div>
+                        <div style="font-weight: bold;">--color-surface-01</div>
+                        <div class="overline">#0d0a4a</div>
+                    </div>
+                    <div>
+                        <div class="color-swatch" style="background: var(--color-surface-02);"></div>
+                        <div style="font-weight: bold;">--color-surface-02</div>
+                        <div class="overline">#151060</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 02. Tipografia -->
+            <section id="s02" class="ds-section">
+                <span class="overline">02. Design Tokens</span>
+                <h2>Tipografia</h2>
+                <p>Escala baseada no Trueno (fallback para Montserrat geometric). Escala tipográfica fluida.</p>
+                <div class="card" style="margin-top: var(--space-6);">
+                    <div
+                        style="border-bottom: 1px solid var(--color-border-subtle); padding-bottom: 16px; margin-bottom: 16px;">
+                        <span class="overline">Display H1 • 72px / Bold</span>
+                        <h1 style="margin: 0;">Tranquilidade e Segurança</h1>
+                    </div>
+                    <div
+                        style="border-bottom: 1px solid var(--color-border-subtle); padding-bottom: 16px; margin-bottom: 16px;">
+                        <span class="overline">Heading H2 • 48px / Bold</span>
+                        <h2 style="margin: 0;">Proteção Veicular Completa</h2>
+                    </div>
+                    <div>
+                        <span class="overline">Body Text • 16px / Regular</span>
+                        <p style="margin: 0;">A consistência é a chave para uma interface intuitiva. Rode sem
+                            preocupações com a Associação de Caminhoneiros Líder.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 03. Componentes UI (Cards) -->
+            <section id="s03" class="ds-section">
+                <span class="overline">03. Estruturas Base</span>
+                <h2>Componentes UI & Cards</h2>
+                <div class="grid-cols-3" style="margin-top: var(--space-6);">
+                    <div class="card card--interactive">
+                        <div class="card__icon"><i data-lucide="shield-check"></i></div>
+                        <h4 class="card__title">Assistência 24h</h4>
+                        <p class="card__body">Sempre com você, em qualquer lugar do Brasil. Acionamento rápido.</p>
+                    </div>
+                    <div class="card card--interactive card--featured">
+                        <div class="card__icon"><i data-lucide="truck"></i></div>
+                        <h4 class="card__title">Roubo e Colisão</h4>
+                        <p class="card__body">Proteção total contra os imprevistos da estrada, com franquia reduzida.
+                        </p>
+                    </div>
+                    <div class="card card--interactive">
+                        <div class="card__icon"><i data-lucide="zap"></i></div>
+                        <h4 class="card__title">Sem Burocracia</h4>
+                        <p class="card__body">Adesão rápida e facilitada para não atrasar seu frete.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 04. Redes Sociais -->
+            <section id="s04" class="ds-section">
+                <span class="overline">04. Redes Sociais</span>
+                <h2>Links e Compartilhamento</h2>
+                <div
+                    style="display: flex; gap: var(--space-4); margin-top: var(--space-6); padding: var(--space-6); background-color: var(--color-surface-01); border-radius: var(--radius-xl); border: 1px solid var(--color-border-subtle); width: fit-content; box-shadow: var(--shadow-sm);">
+                    <a href="#" class="social-icon" title="Twitter">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" title="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect width="4" height="12" x="2" y="9" />
+                            <circle cx="4" cy="4" r="2" />
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" title="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                            <path d="M9 18c-4.51 2-5-2-7-2" />
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" title="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                        </svg>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 05. Feedback & Pop-ups -->
+            <section id="s05" class="ds-section">
+                <span class="overline">05. Feedback & Pop-ups</span>
+                <h2>Alertas e Modais</h2>
+                <div class="grid-cols-2" style="margin-top: var(--space-6);">
+                    <div class="card"
+                        style="border-color: rgba(34, 197, 94, 0.3); background: var(--color-success-subtle);">
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <i data-lucide="check-circle" style="color: var(--color-success);"></i>
+                            <div style="color: var(--color-success); font-weight: var(--font-weight-bold);">Operação
+                                realizada com sucesso!</div>
+                        </div>
+                    </div>
+                    <div class="card"
+                        style="border-color: rgba(239, 68, 68, 0.3); background: var(--color-error-subtle);">
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <i data-lucide="alert-triangle" style="color: var(--color-error);"></i>
+                            <div style="color: var(--color-error); font-weight: var(--font-weight-bold);">Erro ao
+                                processar sua solicitação.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 06. Studio Login (Mockup) -->
+            <section id="s06" class="ds-section">
+                <span class="overline">06. Aplicação</span>
+                <h2>Studio Login</h2>
+                <div class="grid-cols-2" style="margin-top: var(--space-6);">
+                    <div class="card" style="padding: var(--space-10);">
+                        <div style="text-align: center; margin-bottom: var(--space-8);">
+                            <i data-lucide="truck"
+                                style="color: var(--color-secondary); width: 48px; height: 48px; margin: 0 auto var(--space-4);"></i>
+                            <h3>Acesso ao Portal</h3>
+                            <p>Gerencie sua frota e proteções.</p>
+                        </div>
+                        <div style="margin-bottom: var(--space-4);">
+                            <label class="label">CPF ou CNPJ</label>
+                            <input type="text" class="input" placeholder="000.000.000-00">
+                        </div>
+                        <div style="margin-bottom: var(--space-6);">
+                            <label class="label">Senha</label>
+                            <input type="password" class="input" placeholder="••••••••">
+                        </div>
+                        <button class="btn btn-primary btn-lg" style="width: 100%;">Entrar no Sistema</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 07. Cards de Portfólio -->
+            <section id="s07" class="ds-section">
+                <span class="overline">07. Cards de Portfólio</span>
+                <h2>Galeria e Frota</h2>
+                <div class="grid-cols-3" style="margin-top: var(--space-6);">
+                    <div class="card" style="padding: 0;">
+                        <div
+                            style="height: 160px; background: var(--color-surface-03) url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80') center/cover;">
+                        </div>
+                        <div style="padding: var(--space-4);">
+                            <h4 style="margin-bottom: 4px;">Volvo FH 540</h4>
+                            <p style="font-size: var(--text-sm); margin: 0;">Cavalo Mecânico • Tração 6x4</p>
+                        </div>
+                    </div>
+                    <div class="card" style="padding: 0;">
+                        <div
+                            style="height: 160px; background: var(--color-surface-03) url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80') center/cover;">
+                        </div>
+                        <div style="padding: var(--space-4);">
+                            <h4 style="margin-bottom: 4px;">Scania R450</h4>
+                            <p style="font-size: var(--text-sm); margin: 0;">Baú Frigorífico • Tração 6x2</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 08. Parceiros e Depoimentos -->
+            <section id="s08" class="ds-section">
+                <span class="overline">08. Parceiros e Depoimentos</span>
+                <h2>Confiança e Prova Social</h2>
+                <div class="card" style="margin-top: var(--space-6);">
+                    <div style="display: flex; gap: var(--space-6); align-items: center;">
+                        <div
+                            style="width: 80px; height: 80px; border-radius: 50%; background: var(--color-surface-02); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i data-lucide="user" size="32" style="color: var(--color-text-muted);"></i>
+                        </div>
+                        <div>
+                            <i data-lucide="quote" style="color: var(--color-secondary); margin-bottom: 8px;"></i>
+                            <p style="font-size: var(--text-lg); font-style: italic;">"A melhor associação que já
+                                participei. Transparência e rapidez no atendimento de ponta a ponta. Menos burocracia,
+                                mais estrada."</p>
+                            <div style="font-weight: bold; color: var(--color-text-primary);">Marcos Almeida</div>
+                            <div style="font-size: var(--text-sm); color: var(--color-text-muted);">Transportadora Líder
+                                XYZ</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 09. Exemplo de Layout (ACL) -->
+            <section id="s09" class="ds-section"
+                style="border: 2px solid var(--color-secondary); border-radius: var(--radius-2xl); padding: var(--space-6);">
+                <span class="overline">09. Showcase</span>
+                <h2>Layout Completo: Website ACL</h2>
+                <p>Integração de todos os tokens e componentes no mockup final solicitado.</p>
+
+                <!-- INÍCIO DO MOCKUP ACL -->
+                <div class="acl-preview" style="margin-top: var(--space-8);">
+
+                    <!-- Header -->
+                    <header class="acl-navbar">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="truck"
+                                style="color: var(--color-secondary); width: 32px; height: 32px;"></i>
+                            <span style="font-weight: 800; font-size: 1.5rem; color: #fff;">ACL</span>
+                        </div>
+                        <ul class="acl-nav-links">
+                            <li><a href="#">Início</a></li>
+                            <li><a href="#">Sobre a ACL</a></li>
+                            <li><a href="#">Benefícios</a></li>
+                            <li><a href="#">Frotas</a></li>
+                        </ul>
+                        <button class="btn btn-primary">Fazer Cotação Agora</button>
+                    </header>
+
+                    <!-- Hero -->
+                    <section class="acl-hero">
+                        <div class="acl-hero-content">
+                            <span class="overline" style="margin-bottom: var(--space-4);">Associação de Caminhoneiros
+                                Líder</span>
+                            <h1 style="font-size: var(--text-5xl);">Tranquilidade e Segurança para Quem Move o Brasil.
+                            </h1>
+                            <p style="font-size: var(--text-lg); margin-bottom: var(--space-8); opacity: 0.9;">Proteção
+                                veicular completa para o seu caminhão ou para a sua frota. Rode sem preocupações com a
+                                ACL.</p>
+                            <div style="display: flex; gap: var(--space-4);">
+                                <button class="btn btn-primary btn-xl">Simular Minha Proteção</button>
+                                <button class="btn btn-secondary btn-xl">Falar com Consultor</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Soluções Sob Medida -->
+                    <section class="acl-section">
+                        <div style="text-align: center; margin-bottom: var(--space-12);">
+                            <div class="divider--accent" style="margin: 0 auto var(--space-4);"></div>
+                            <h2>Soluções Sob Medida</h2>
+                            <p style="max-width: 600px; margin: 0 auto;">Nós entendemos a realidade das estradas.
+                                Nascemos para oferecer um seguro justo.</p>
+                        </div>
+                        <div class="grid-cols-2">
+                            <div class="card">
+                                <div class="card__icon"><i data-lucide="user"></i></div>
+                                <h3>Caminhoneiro Autônomo</h3>
+                                <p>Proteja seu instrumento de trabalho e garanta o sustento da sua família. Adesão
+                                    rápida e sem análise de crédito rigorosa.</p>
+                            </div>
+                            <div class="card card--featured">
+                                <div class="card__icon"><i data-lucide="truck"></i></div>
+                                <h3>Donos de Frota</h3>
+                                <p>Condições especiais e gestão simplificada para manter seus veículos sempre rodando em
+                                    segurança, com relatórios exclusivos.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Depoimentos (Prova Social) -->
+                    <section class="acl-section acl-bg-alt">
+                        <div style="text-align: center; margin-bottom: var(--space-12);">
+                            <span class="overline">Prova Social</span>
+                            <h2>O que nossos associados dizem</h2>
+                        </div>
+                        <div class="grid-cols-2">
+                            <div class="card">
+                                <i data-lucide="quote"
+                                    style="color: var(--color-border-strong); width: 40px; height: 40px; margin-bottom: 16px;"></i>
+                                <p style="font-size: var(--text-lg); font-style: italic;">"Tive um problema na BR-116 e
+                                    a assistência chegou em menos de 40 minutos. Atendimento nota 10!"</p>
+                                <div style="display: flex; align-items: center; gap: 16px; margin-top: 24px;">
+                                    <div
+                                        style="width: 48px; height: 48px; border-radius: 50%; background: var(--color-surface-03); display: flex; align-items: center; justify-content: center;">
+                                        <i data-lucide="user" size="20"></i>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: bold; color: #fff;">Carlos Mendes</div>
+                                        <div style="font-size: var(--text-xs); color: var(--color-text-muted);">Scania
+                                            R450</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <i data-lucide="quote"
+                                    style="color: var(--color-border-strong); width: 40px; height: 40px; margin-bottom: 16px;"></i>
+                                <p style="font-size: var(--text-lg); font-style: italic;">"A falta de burocracia na ACL
+                                    salvou meu frete. Em 2 dias já estava rodando protegido de novo."</p>
+                                <div style="display: flex; align-items: center; gap: 16px; margin-top: 24px;">
+                                    <div
+                                        style="width: 48px; height: 48px; border-radius: 50%; background: var(--color-surface-03); display: flex; align-items: center; justify-content: center;">
+                                        <i data-lucide="user" size="20"></i>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: bold; color: #fff;">Roberto Silva</div>
+                                        <div style="font-size: var(--text-xs); color: var(--color-text-muted);">Volvo FH
+                                            540</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CTA Inversão de Cor -->
+                    <section class="acl-section acl-bg-yellow" style="text-align: center;">
+                        <h2 style="font-size: var(--text-5xl); margin-bottom: var(--space-4);">Pronto para rodar
+                            tranquilo?</h2>
+                        <p style="font-size: var(--text-xl); margin-bottom: var(--space-8);">Fale com a gente pelo
+                            WhatsApp e faça uma simulação grátis em 5 minutos.</p>
+                        <button class="btn btn-dark btn-xl"><i data-lucide="message-circle"
+                                style="margin-right: 8px;"></i> (74) 99816-0837</button>
+                    </section>
+
+                    <!-- Footer -->
+                    <footer class="acl-footer">
+                        <div class="grid-cols-4" style="margin-bottom: var(--space-8);">
+                            <div style="grid-column: span 1;">
+                                <div
+                                    style="display: flex; align-items: center; gap: 8px; margin-bottom: var(--space-4);">
+                                    <i data-lucide="truck"
+                                        style="color: var(--color-secondary); width: 24px; height: 24px;"></i>
+                                    <span style="font-weight: 800; font-size: 1.2rem; color: #fff;">ACL Líder</span>
+                                </div>
+                                <p style="font-size: var(--text-sm);">Tranquilidade e segurança para quem move o Brasil.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 style="font-size: var(--text-sm); margin-bottom: var(--space-4);">Links Úteis</h4>
+                                <ul style="list-style: none; gap: 8px; display: flex; flex-direction: column;">
+                                    <li><a href="#" style="color: var(--color-text-muted); text-decoration: none;">Sobre
+                                            nós</a></li>
+                                    <li><a href="#"
+                                            style="color: var(--color-text-muted); text-decoration: none;">Benefícios</a>
+                                    </li>
+                                    <li><a href="#"
+                                            style="color: var(--color-text-muted); text-decoration: none;">Assistência
+                                            24h</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 style="font-size: var(--text-sm); margin-bottom: var(--space-4);">Atendimento</h4>
+                                <ul
+                                    style="list-style: none; gap: 8px; display: flex; flex-direction: column; color: var(--color-text-muted); font-size: var(--text-sm);">
+                                    <li>📞 (74) 99816-0837</li>
+                                    <li>📞 (74) 99134-4251</li>
+                                    <li>🕒 Seg a Sex – 08h às 17h</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 style="font-size: var(--text-sm); margin-bottom: var(--space-4);">Redes Sociais</h4>
+                                <a href="#"
+                                    style="color: var(--color-secondary); display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                                    <i data-lucide="instagram" size="20"></i> @acl_lider
+                                </a>
+                            </div>
+                        </div>
+                        <div
+                            style="border-top: 1px solid var(--color-border-subtle); padding-top: var(--space-6); text-align: center; color: var(--color-text-muted); font-size: var(--text-xs);">
+                            © 2026 Associação de Caminhoneiros Líder. Todos os direitos reservados. CNPJ:
+                            00.000.000/0001-00
+                        </div>
+                    </footer>
+                </div>
+                <!-- FIM DO MOCKUP ACL -->
+            </section>
+
+            <!-- 10. Botões e Ações -->
+            <section id="s10" class="ds-section">
+                <span class="overline">10. Interações</span>
+                <h2>Botões e Ações</h2>
+                <div style="display: flex; gap: var(--space-4); flex-wrap: wrap; margin-top: var(--space-6);">
+                    <button class="btn btn-primary">Primary Action</button>
+                    <button class="btn btn-secondary">Secondary Action</button>
+                    <button class="btn btn-outline">Outline / Ghost</button>
+                    <button class="btn btn-primary" style="border-radius: var(--radius-pill);">Pill Button</button>
+                    <button class="btn btn-primary" disabled>Disabled</button>
+                </div>
+            </section>
+
+            <!-- 11. Listas e Data Grids -->
+            <section id="s11" class="ds-section">
+                <span class="overline">11. Listas e Data Grids</span>
+                <h2>Tabelas e Registros</h2>
+                <div class="card" style="margin-top: var(--space-6); padding: 0; overflow-x: auto;">
+                    <table style="width: 100%; min-width: 500px; border-collapse: collapse; text-align: left;">
+                        <thead
+                            style="background: var(--color-surface-02); border-bottom: 1px solid var(--color-border-subtle);">
+                            <tr>
+                                <th
+                                    style="padding: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted);">
+                                    Placa</th>
+                                <th
+                                    style="padding: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted);">
+                                    Motorista</th>
+                                <th
+                                    style="padding: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted);">
+                                    Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+                                <td style="padding: var(--space-4); font-weight: bold;">ABC-1234</td>
+                                <td style="padding: var(--space-4); color: var(--color-text-secondary);">Carlos Silva
+                                </td>
+                                <td style="padding: var(--space-4);"><span class="badge badge--success">Ativo</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--space-4); font-weight: bold;">XYZ-9876</td>
+                                <td style="padding: var(--space-4); color: var(--color-text-secondary);">Roberto Gomes
+                                </td>
+                                <td style="padding: var(--space-4);"><span class="badge"
+                                        style="background: var(--color-surface-03); border: 1px solid var(--color-border-default); color: var(--color-text-muted);">Em
+                                        Manutenção</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 12. Navegação -->
+            <section id="s12" class="ds-section">
+                <span class="overline">12. Navegação</span>
+                <h2>Tabs e Paginação</h2>
+                <div class="card" style="margin-top: var(--space-6);">
+                    <div
+                        style="display: flex; gap: var(--space-6); border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-2);">
+                        <div
+                            style="color: var(--color-secondary); font-weight: bold; border-bottom: 2px solid var(--color-secondary); padding-bottom: 8px;">
+                            Geral</div>
+                        <div
+                            style="color: var(--color-text-muted); font-weight: 600; padding-bottom: 8px; cursor: pointer;">
+                            Segurança</div>
+                        <div
+                            style="color: var(--color-text-muted); font-weight: 600; padding-bottom: 8px; cursor: pointer;">
+                            Notificações</div>
+                    </div>
+                    <div style="margin-top: var(--space-6); display: flex; gap: var(--space-2);">
+                        <button class="btn btn-outline" style="width: 40px; height: 40px; padding: 0;"><i
+                                data-lucide="chevron-left"></i></button>
+                        <button class="btn btn-primary" style="width: 40px; height: 40px; padding: 0;">1</button>
+                        <button class="btn btn-outline"
+                            style="width: 40px; height: 40px; padding: 0; border-color: var(--color-border-default); color: var(--color-text-secondary);">2</button>
+                        <button class="btn btn-outline"
+                            style="width: 40px; height: 40px; padding: 0; border-color: var(--color-border-default); color: var(--color-text-secondary);">3</button>
+                        <button class="btn btn-outline" style="width: 40px; height: 40px; padding: 0;"><i
+                                data-lucide="chevron-right"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 13. Loading & Progresso -->
+            <section id="s13" class="ds-section">
+                <span class="overline">13. Loading</span>
+                <h2>Indicadores de Progresso</h2>
+                <div class="grid-cols-2" style="margin-top: var(--space-6);">
+                    <div class="card" style="align-items: center; justify-content: center; padding: var(--space-8);">
+                        <i data-lucide="loader-2" class="lucide-spin"
+                            style="color: var(--color-secondary); width: 40px; height: 40px;"></i>
+                        <p style="margin-top: var(--space-4); margin-bottom: 0;">Carregando dados da frota...</p>
+                    </div>
+                    <div class="card" style="justify-content: center;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="font-size: var(--text-sm); font-weight: bold;">Upload do Contrato</span>
+                            <span style="font-size: var(--text-sm); color: var(--color-text-muted);">75%</span>
+                        </div>
+                        <div
+                            style="width: 100%; height: 8px; background: var(--color-surface-03); border-radius: var(--radius-pill); overflow: hidden;">
+                            <div style="width: 75%; height: 100%; background: var(--color-secondary);"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 14. Exibição de Dados -->
+            <section id="s14" class="ds-section">
+                <span class="overline">14. Exibição de Dados</span>
+                <h2>Estatísticas e KPIs</h2>
+                <div class="grid-cols-3" style="margin-top: var(--space-6);">
+                    <div class="card">
+                        <div style="color: var(--color-text-muted); font-size: var(--text-sm); margin-bottom: 8px;">
+                            Frotas Ativas</div>
+                        <div style="font-size: var(--text-3xl); font-weight: 800; color: var(--color-secondary);">124
+                        </div>
+                        <div
+                            style="color: var(--color-success); font-size: var(--text-xs); margin-top: 8px; display: flex; align-items: center; gap: 4px;">
+                            <i data-lucide="trending-up" size="14"></i> +12% este mês
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div style="color: var(--color-text-muted); font-size: var(--text-sm); margin-bottom: 8px;">
+                            Sinistros Atuais</div>
+                        <div style="font-size: var(--text-3xl); font-weight: 800;">03</div>
+                        <div
+                            style="color: var(--color-text-muted); font-size: var(--text-xs); margin-top: 8px; display: flex; align-items: center; gap: 4px;">
+                            <i data-lucide="minus" size="14"></i> Na média
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 15. Estados Vazios (Empty States) -->
+            <section id="s15" class="ds-section">
+                <span class="overline">15. Empty States</span>
+                <h2>Telas sem Conteúdo</h2>
+                <div class="card"
+                    style="margin-top: var(--space-6); text-align: center; padding: var(--space-12) var(--space-6); border: 2px dashed var(--color-border-strong); background: transparent;">
+                    <div
+                        style="width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-4);">
+                        <i data-lucide="file-search" size="32" style="color: var(--color-text-muted);"></i>
+                    </div>
+                    <h3 style="margin-bottom: var(--space-2);">Nenhum veículo encontrado</h3>
+                    <p style="margin-bottom: var(--space-6);">Você ainda não cadastrou nenhum caminhão na sua frota.</p>
+                    <button class="btn btn-outline" style="margin: 0 auto;">Cadastrar Veículo</button>
+                </div>
+            </section>
+
+            <!-- 16. Visualização de Dados -->
+            <section id="s16" class="ds-section">
+                <span class="overline">16. Visualização de Dados</span>
+                <h2>Gráficos e Relatórios</h2>
+                <div class="grid-cols-2" style="margin-top: var(--space-6);">
+                    <div class="card" style="height: 250px; display: flex; flex-direction: column;">
+                        <h4 style="margin-bottom: var(--space-6);">Despesas Mensais</h4>
+                        <div
+                            style="flex: 1; display: flex; align-items: flex-end; gap: 16px; border-bottom: 1px solid var(--color-border-default); padding-bottom: 8px;">
+                            <div style="flex: 1; background: var(--color-surface-03); border-radius: 4px 4px 0 0; height: 40%;"
+                                title="Julho"></div>
+                            <div style="flex: 1; background: var(--color-surface-03); border-radius: 4px 4px 0 0; height: 70%;"
+                                title="Agosto"></div>
+                            <div style="flex: 1; background: var(--color-secondary); border-radius: 4px 4px 0 0; height: 90%; box-shadow: var(--shadow-glow-yellow);"
+                                title="Setembro"></div>
+                            <div style="flex: 1; background: var(--color-surface-03); border-radius: 4px 4px 0 0; height: 50%;"
+                                title="Outubro"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 17. Modelos de E-mail -->
+            <section id="s17" class="ds-section">
+                <span class="overline">17. Modelos de E-mail</span>
+                <h2>Comunicação Transacional</h2>
+                <div
+                    style="margin-top: var(--space-6); background: var(--color-surface-02); padding: var(--space-6); border-radius: var(--radius-xl); max-width: 600px;">
+                    <div
+                        style="background: var(--color-bg-base); padding: var(--space-6); border-radius: var(--radius-lg); border: 1px solid var(--color-border-subtle);">
+                        <div
+                            style="display: flex; align-items: center; gap: 8px; margin-bottom: var(--space-6); border-bottom: 1px solid var(--color-border-subtle); padding-bottom: var(--space-4);">
+                            <i data-lucide="truck" style="color: var(--color-secondary);"></i>
+                            <span style="font-weight: bold; color: #fff;">ACL Líder</span>
+                        </div>
+                        <h3 style="margin-bottom: var(--space-4);">Sua fatura está disponível</h3>
+                        <p>Olá, Carlos. A fatura referente ao mês de Outubro já está disponível para pagamento no seu
+                            portal do associado.</p>
+                        <button class="btn btn-primary" style="margin-top: var(--space-4);">Acessar Boleto</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 18. Gestão de Ficheiros -->
+            <section id="s18" class="ds-section">
+                <span class="overline">18. Gestão de Ficheiros</span>
+                <h2>Uploads e Documentos</h2>
+                <div class="grid-cols-2" style="margin-top: var(--space-6);">
+                    <div class="card"
+                        style="border: 2px dashed var(--color-border-strong); background: transparent; text-align: center; padding: var(--space-8); cursor: pointer;">
+                        <i data-lucide="upload-cloud" size="32"
+                            style="color: var(--color-text-muted); margin: 0 auto var(--space-4);"></i>
+                        <div style="font-weight: bold; color: var(--color-text-primary);">Arraste arquivos aqui</div>
+                        <p style="font-size: var(--text-sm); margin-top: 4px;">ou clique para selecionar (PDF, JPG)</p>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+                        <div class="card"
+                            style="padding: var(--space-3); display: flex; flex-direction: row; align-items: center; gap: 16px;">
+                            <div style="background: rgba(250, 235, 55, 0.1); padding: 8px; border-radius: 8px;"><i
+                                    data-lucide="file-text" style="color: var(--color-secondary);"></i></div>
+                            <div style="flex: 1;">
+                                <div
+                                    style="font-weight: bold; font-size: var(--text-sm); color: var(--color-text-primary);">
+                                    CRLV_2026.pdf</div>
+                                <div style="font-size: 12px; color: var(--color-text-muted);">2.4 MB</div>
+                            </div>
+                            <i data-lucide="check" style="color: var(--color-success);"></i>
+                        </div>
+                        <div class="card"
+                            style="padding: var(--space-3); display: flex; flex-direction: row; align-items: center; gap: 16px;">
+                            <div style="background: rgba(255, 255, 255, 0.05); padding: 8px; border-radius: 8px;"><i
+                                    data-lucide="image" style="color: var(--color-text-muted);"></i></div>
+                            <div style="flex: 1;">
+                                <div
+                                    style="font-weight: bold; font-size: var(--text-sm); color: var(--color-text-primary);">
+                                    foto_caminhao.jpg</div>
+                                <div style="font-size: 12px; color: var(--color-text-muted);">5.1 MB</div>
+                            </div>
+                            <i data-lucide="trash-2" style="color: var(--color-error); cursor: pointer;"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 19. Formulários -->
+            <section id="s19" class="ds-section">
+                <span class="overline">19. Formulários</span>
+                <h2>Inputs e Estruturas de Dados</h2>
+                <div class="grid-cols-2" style="margin-top: var(--space-6);">
+                    <div>
+                        <label class="label">Nome Completo</label>
+                        <input type="text" class="input" placeholder="João da Silva">
+                    </div>
+                    <div>
+                        <label class="label">Placa do Veículo (Focus State)</label>
+                        <input type="text" class="input" placeholder="ABC-1234"
+                            style="border-color: var(--color-border-accent); box-shadow: var(--focus-ring); background-color: var(--color-surface-02);">
+                    </div>
+                    <div>
+                        <label class="label">Status Validation</label>
+                        <input type="text" class="input" value="Sucesso Validado"
+                            style="border-color: var(--color-success); color: var(--color-success);">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 20. Rodapé -->
+            <section id="s20" class="ds-section">
+                <span class="overline">20. Rodapé</span>
+                <h2>Footer Standard</h2>
+                <div
+                    style="margin-top: var(--space-6); background: var(--color-bg-section-dark); padding: var(--space-10) var(--space-10) var(--space-6); border-radius: var(--radius-xl); border: 1px solid var(--color-border-subtle);">
+                    <div class="grid-cols-4" style="margin-bottom: var(--space-8);">
+
+                        <!-- Coluna 1: Logo e Descrição -->
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: var(--space-4);">
+                                <i data-lucide="truck"
+                                    style="color: var(--color-secondary); width: 24px; height: 24px;"></i>
+                                <span style="font-weight: 800; font-size: 1.2rem; color: #fff;">ACL Líder</span>
+                            </div>
+                            <p
+                                style="font-size: var(--text-sm); color: var(--color-text-secondary); max-width: 85%; line-height: var(--leading-relaxed);">
+                                Tranquilidade e segurança para quem move o Brasil.
+                            </p>
+                        </div>
+
+                        <!-- Coluna 2: Links Úteis -->
+                        <div>
+                            <h4 style="font-size: var(--text-base); color: #fff; margin-bottom: var(--space-4);">Links
+                                Úteis</h4>
+                            <ul style="list-style: none; gap: 12px; display: flex; flex-direction: column;">
+                                <li><a href="#"
+                                        style="color: var(--color-text-secondary); text-decoration: none; font-size: var(--text-sm); transition: color var(--transition-fast);">Sobre
+                                        nós</a></li>
+                                <li><a href="#"
+                                        style="color: var(--color-text-secondary); text-decoration: none; font-size: var(--text-sm); transition: color var(--transition-fast);">Benefícios</a>
+                                </li>
+                                <li><a href="#"
+                                        style="color: var(--color-text-secondary); text-decoration: none; font-size: var(--text-sm); transition: color var(--transition-fast);">Assistência
+                                        24h</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Coluna 3: Atendimento -->
+                        <div>
+                            <h4 style="font-size: var(--text-base); color: #fff; margin-bottom: var(--space-4);">
+                                Atendimento</h4>
+                            <ul
+                                style="list-style: none; gap: 12px; display: flex; flex-direction: column; color: var(--color-text-secondary); font-size: var(--text-sm);">
+                                <li style="display: flex; align-items: center; gap: 8px;">
+                                    <i data-lucide="phone" size="16" style="color: #e91e63;"></i> (74) 99816-0837
+                                </li>
+                                <li style="display: flex; align-items: center; gap: 8px;">
+                                    <i data-lucide="phone" size="16" style="color: #e91e63;"></i> (74) 99134-4251
+                                </li>
+                                <li style="display: flex; align-items: flex-start; gap: 8px;">
+                                    <i data-lucide="clock" size="16"
+                                        style="color: var(--color-text-muted); margin-top: 2px;"></i>
+                                    <span>Seg a Sex – 08h<br>às 17h</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Coluna 4: Redes Sociais -->
+                        <div>
+                            <h4 style="font-size: var(--text-base); color: #fff; margin-bottom: var(--space-4);">Redes
+                                Sociais</h4>
+                            <a href="#"
+                                style="color: var(--color-secondary); font-weight: 600; text-decoration: none; font-size: var(--text-sm);">@acl_lider</a>
+                        </div>
+
+                    </div>
+
+                    <!-- Copyright -->
+                    <div
+                        style="border-top: 1px solid var(--color-border-subtle); padding-top: var(--space-6); text-align: center; color: var(--color-text-muted); font-size: var(--text-xs);">
+                        © 2026 Associação de Caminhoneiros Líder. Todos os direitos reservados. CNPJ: 00.000.000/0001-00
+                    </div>
+                </div>
+            </section>
+
+            <footer
+                style="text-align: center; padding: var(--space-12) 0; color: var(--color-text-muted); font-size: var(--text-sm); border-top: 1px solid var(--color-border-subtle);">
+                Design System Ops • Grid 8px • Gerado por Studio Login
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // Inicializa os ícones do Lucide
+        lucide.createIcons();
+
+        // Lógica de Menu Ativo
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.ds-nav-link');
+            const sections = document.querySelectorAll('.ds-section');
+
+            // Função para remover ativo de todos e adicionar no item alvo
+            const setActiveLink = (targetLink) => {
+                navLinks.forEach(link => link.classList.remove('active'));
+                if (targetLink) targetLink.classList.add('active');
+            };
+
+            // 1. Alterna ao clicar
+            navLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    setActiveLink(this);
+                });
+            });
+
+            // 2. Alterna automaticamente ao rolar a página (Intersection Observer)
+            const observerOptions = {
+                root: null,
+                rootMargin: '-20% 0px -70% 0px', // Define a área da tela que ativa a seção
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        const correspondingLink = document.querySelector(`.ds-nav-link[href="#${id}"]`);
+                        setActiveLink(correspondingLink);
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => observer.observe(section));
+        });
+    </script>
+</body>
+
+</html>
