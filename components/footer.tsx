@@ -5,13 +5,13 @@ export default function Footer() {
   return (
     <footer className="bg-[#05012e] text-white py-16 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12 text-center md:text-left">
           {/* Logo & Description */}
-          <div className="space-y-4">
+          <div className="space-y-4 flex flex-col items-center md:items-start">
             <div className="flex items-center gap-2 text-[#faeb37]">
               <div className="text-2xl font-bold">ACL Líder</div>
             </div>
-            <p className="text-[#7b79a8] leading-relaxed">
+            <p className="text-[#7b79a8] leading-relaxed max-w-xs md:max-w-none">
               Tranquilidade e segurança para quem move o Brasil.
             </p>
           </div>
@@ -29,7 +29,7 @@ export default function Footer() {
           {/* Atendimento */}
           <div className="space-y-4">
             <h3 className="font-bold text-lg">Atendimento</h3>
-            <ul className="space-y-3 text-[#7b79a8]">
+            <ul className="space-y-3 text-[#7b79a8] flex flex-col items-center md:items-start">
               <li className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#faeb37]" /> (74) 99816-0837
               </li>
@@ -46,7 +46,7 @@ export default function Footer() {
           {/* Redes Sociais */}
           <div className="space-y-4">
             <h3 className="font-bold text-lg">Redes Sociais</h3>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center justify-center md:justify-start gap-3">
               <a 
                 href="https://www.instagram.com/acl_lider/" 
                 target="_blank" 
