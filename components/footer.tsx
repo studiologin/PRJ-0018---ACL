@@ -60,8 +60,19 @@ export default function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="pt-8 border-t border-white/10 text-center text-[#7b79a8] text-sm">
-          © 2026 Associação de Caminhoneiros Líder. Todos os direitos reservados. CNPJ: 00.000.000/0001-00
+        <div className="pt-8 border-t border-white/10 text-center text-[#7b79a8] text-sm space-y-2">
+          <p>© 2026 Associação de Caminhoneiros Líder. Todos os direitos reservados. CNPJ: 00.000.000/0001-00</p>
+          <p>
+            Desenvolvido por{' '}
+            <a 
+              href="https://studiologin.com.br" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-[#faeb37] hover:underline transition-all"
+            >
+              Studio Login
+            </a>
+          </p>
         </div>
       </div>
     </footer>
