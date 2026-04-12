@@ -2,10 +2,8 @@ import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  output: 'export',
-  basePath: '/clientes/PRJ-0017',
-  assetPrefix: '/clientes/PRJ-0017',
-  distDir: 'dist',
+  // Removendo output: 'export' para habilitar o modo padrão (SSR/ISR) otimizado para Vercel
+  // Removendo basePath e assetPrefix para que o site funcione na raiz do domínio do Vercel
   trailingSlash: true,
   images: {
     unoptimized: true,
