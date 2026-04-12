@@ -5,7 +5,7 @@ import { ShieldCheck, Clock, MapPin, ChevronDown } from 'lucide-react';
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <section className="relative min-h-[100dvh] flex items-center pt-20 overflow-hidden">
       <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=2075&auto=format&fit=crop')] bg-cover bg-[position:80%_center] md:bg-[position:70%_center]" />
       <div className="absolute inset-0 bg-gradient-to-r from-[#060136] via-[#060136]/95 to-[#060136]/20 md:to-transparent" />
       
@@ -26,10 +26,10 @@ export default function Hero() {
             initial={{opacity: 0, y: 30}}
             animate={{opacity: 1, y: 0}}
             transition={{duration: 0.8, delay: 0.1, ease: "easeOut"}}
-            className="text-5xl md:text-7xl font-extrabold text-white leading-[1.1] mb-6 tracking-tight"
+            className="text-4xl md:text-7xl font-extrabold text-white leading-[1.1] mb-6 tracking-tight"
           >
             A estrada é imprevisível. <br/>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#faeb37] to-[#ffc107]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-br from-[#faeb37] to-[#ffc107]">
               Sua segurança não.
             </span>
           </motion.h1>
