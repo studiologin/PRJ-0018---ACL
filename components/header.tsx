@@ -62,35 +62,75 @@ export default function Header() {
         </button>
       </div>
 
-      {/* Mobile Nav Overlay */}
+      {/* Mobile Nav Drawer */}
       <AnimatePresence>
         {isMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: '100vh' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="fixed inset-0 top-20 bg-[#060136] z-[190] md:hidden overflow-hidden"
-          >
-            <nav className="flex flex-col items-center justify-center h-full gap-8 p-6">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsMenuOpen(false)}
-                  className="text-2xl font-bold text-white hover:text-[var(--color-secondary)] transition-colors"
-                >
-                  {link.name}
-                </Link>
-              ))}
-              <Link
-                href="/contato"
-                onClick={() => setIsMenuOpen(false)}
-                className="w-full text-center px-6 py-4 bg-[var(--color-secondary)] text-[var(--color-text-inverse)] font-bold rounded-xl text-xl"
-              >
-                Solicitar Cotação
-              </Link>
-            </nav>
-          </motion.div>
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsMenuOpen(false)}
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[210] md:hidden"
+            />
+            
+            {/* Drawer */}
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+              className="fixed top-0 right-0 bottom-0 w-[280px] bg-[#060136] z-[220] md:hidden shadow-2xl border-l border-white/10"
+            >
+              <div className="flex flex-col h-full bg-[radial-gradient(circle_at_top_right,rgba(250,235,55,0.05),transparent)]">
+                {/* Drawer Header */}
+                <div className="h-20 flex items-center justify-between px-6 border-b border-white/5">
+                  <span className="font-bold text-[#faeb37]">Menu</span>
+                  <button 
+                    onClick={() => setIsMenuOpen(false)}
+                    className="p-2 text-white/70 hover:text-white"
+                  >
+                    <X size={24} />
+                  </button>
+                </div>
+
+                {/* Nav Links */}
+                <nav className="flex flex-col p-6 gap-2">
+                  {navLinks.map((link, i) => (
+                    <motion.div
+                      key={link.name}
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.1 * i }}
+                    >
+                      <Link
+                        href={link.href}
+                        onClick={() => setIsMenuOpen(false)}
+                        className="block py-4 text-lg font-medium text-white/80 hover:text-[#faeb37] border-b border-white/5 transition-colors"
+                      >
+                        {link.name}
+                      </Link>
+                    </motion.div>
+                  ))}
+                </nav>
+
+                {/* Footer Drawer */}
+                <div className="mt-auto p-6">
+                  <Link
+                    href="/contato"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="flex items-center justify-center w-full py-4 bg-[#faeb37] text-[#060136] font-bold rounded-xl shadow-glow-yellow hover:scale-[1.02] transition-transform"
+                  >
+                    Solicitar Cotação
+                  </Link>
+                  <p className="text-center text-[#7b79a8] text-xs mt-6 opacity-50">
+                    © 2026 ACL Líder
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>
